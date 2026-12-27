@@ -1,4 +1,4 @@
-# 深海泡泡工厂 · Reef 1.1.0
+# 深海泡泡工厂 · Reef 1.1.1
 
 需要支持 composition 1、SkillUserSpace 和 SkillPages.launchActivity 的 Vivy。通过技能开发从固定提交导入，审核后编译更新。打开技能直接横屏游玩，向后拖动泡泡发射；飞行时点按可触发分裂或脉冲。聊天中用 status 查询进度，play 申请打开游戏。
 

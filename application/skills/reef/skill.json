@@ -1,0 +1,25 @@
+{
+  "schema": 2,
+  "hostApi": 1,
+  "id": "reef",
+  "version": "1.0.0",
+  "placement": "applications",
+  "composition": 1,
+  "name": "Deep Sea Bubble Factory",
+  "nameZh": "深海泡泡工厂",
+  "description": "Play the underwater slingshot rescue game or check stars across 12 levels.",
+  "descriptionZh": "弹射泡泡解救水母，挑战三章十二关，查询通关进度和星数。",
+  "icon": "icon.svg",
+  "runtime": "compiled",
+  "nativeEntry": "ReefModule",
+  "scope": "project",
+  "requires": ["storage.private"],
+  "ui": {"home":"dive", "pages":["overview", "dive"]},
+  "agentGuide": "Use status for Vivy's local game progress, independent of the standalone app. Only use play when asked to launch the game. A launch request does not prove gameplay or completion.",
+  "agentGuideZh": "用 status 查询 Vivy 内的游戏进度，与独立应用存档分开。仅在用户要求开始或继续游戏时调用 play。启动请求不表示已游玩或通关。",
+  "actions": ["status", "play"],
+  "actionSpecs": {
+    "status": {"description":"Read local stars, cleared levels and next mission.","effect":"read","fields":[],"outputs":{"data":"data"}},
+    "play": {"description":"Open the full-screen game with its original startup flow.","effect":"localWrite","fields":[],"outputs":{"data":"data"}}
+  }
+}

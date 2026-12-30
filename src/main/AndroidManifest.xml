@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries><package android:name="app.vivy.android.dev"/></queries>
+    <application android:allowBackup="false" android:icon="@drawable/reef" android:label="Reef">
+        <activity android:name=".ReefActivity" android:exported="true"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"
+            android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+            <intent-filter>
+                <action android:name="app.vivy.action.OPEN_V1"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data android:name="app.vivy.id" android:value="reef"/>
+        </activity>
+        <service android:name=".Availability" android:exported="true">
+            <intent-filter><action android:name="app.vivy.action.STATUS_V1"/></intent-filter>
+        </service>
+    </application>
+</manifest>

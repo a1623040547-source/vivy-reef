@@ -80,25 +80,25 @@ class Game(val scores:IntArray=IntArray(12),val save:(Int,Int,Int)->Unit={_,_,_-
    orb(x,y,if(chosen)25f else 21f,k);if(count==0)dot(x,y,33f,INK,171)
    dot(x+22,y+20,14f,INK);text(count.toString(),x+22,y+20,18f,if(chosen)SUN else WHITE)
   }
-  box(480f,98f,212f,34f,17f,INK,185);text("波次 ${r.wave+1}/${r.route.size}",436f,98f,17f);star(496f,98f,10f);text("${r.used}/${r.par+if(r.chain)1 else 0} 发",539f,98f,17f,if(r.chain)SUN else ICE)
+  box(480f,98f,212f,34f,17f,INK,185);text("Wave ${r.wave+1}/${r.route.size}",436f,98f,17f);star(496f,98f,10f);text("${r.used}/${r.par+if(r.chain)1 else 0}",539f,98f,17f,if(r.chain)SUN else ICE)
   if(!aiming&&!r.flying&&clock-max(stamp,waveAt)<3.5f)text(r.mission.objective,480f,136f,19f,WHITE,5f)
-  if(clock-waveAt<1.1f)text("第 ${r.wave+1} 波",480f,182f,32f,WHITE,6f)
+  if(clock-waveAt<1.1f)text("Wave ${r.wave+1}",480f,182f,32f,WHITE,6f)
  }
- fun mapScreen()=with(art){button(61f,58f,"home");button(898f,58f,"sound");text(listOf("珊瑚浅海","潮汐工厂","深渊核心")[page],480f,87f,39f,WHITE,8f);text("第 ${page+1} 章",480f,39f,18f,ICE,4f)
+ fun mapScreen()=with(art){button(61f,58f,"home");button(898f,58f,"sound");text(listOf("Coral Bay","Tide Factory","Deep Core")[page],480f,87f,39f,WHITE,8f);text("Chapter ${page+1}",480f,39f,18f,ICE,4f)
   if(page>0)button(68f,276f,"left");if(page<2)button(892f,276f,"right")
   repeat(57){val x=190+it*10f;dot(x,270+cos(it*PI.toFloat()/19)*40,4f,WHITE,185)}
   repeat(4){val i=page*4+it;val x=190+it*190f;val y=270+if(it%2==0)40f else -40f;val open=i==0||scores[i-1]>0;dot(x,y+5,51f,INK);dot(x,y,49f,if(open)ICE else 0x537395);grad(x,y,89f,89f,45f,if(open)0x2ddace else 0x306485,0x0b4373)
-   if(open){buttons.add(Triple(x,y,i.toString()));text("${i+1}",x,y,37f,WHITE,4f)}else{dot(x,y-7,10f,ICE,190,5f);box(x,y+8,31f,23f,4f,ICE)};for(j in -1..1)star(x+j*29,y+46-abs(j)*6,14f,scores[i]>j+1);text(names[i],x,y+82,20f,WHITE,4f)}
+   if(open){buttons.add(Triple(x,y,i.toString()));text("${i+1}",x,y,37f,WHITE,4f)}else{dot(x,y-7,10f,ICE,190,5f);box(x,y+8,31f,23f,4f,ICE)};if(open)for(j in -1..1)star(x+j*29,y+46-abs(j)*6,14f,scores[i]>j+1);text(names[i],x,y+82,20f,WHITE,4f)}
   star(445f,479f,16f);text("${scores.sum()} / 36",503f,479f,21f,WHITE,4f)}
  fun draw(canvas:Canvas,w:Int,h:Int)=with(art){c=canvas;time=clock;buttons.clear();scale=min(w/960f,h/540f);ox=(w-960*scale)/2;oy=(h-540*scale)/2;c.save();c.translate(ox,oy);c.scale(scale,scale);c.drawColor(color(INK));scene(if(mode=="map")page else n/4,time)
-  when(mode){"map"->mapScreen();"home"->{jelly(480f,133f+sin(clock*3)*9,2.1f);text("深海泡泡工厂",480f,234f,68f,SUN,16f);text("深海泡泡工厂",480f,228f,68f,WHITE,6f);button(480f,360f,"start",true);button(357f,360f,"map");button(603f,360f,"sound");button(681f,360f,"music");button(759f,360f,"vibrate")}
+  when(mode){"map"->mapScreen();"home"->{jelly(480f,133f+sin(clock*3)*9,2.1f);text("Reef",480f,234f,68f,SUN,16f);text("Reef",480f,228f,68f,WHITE,6f);button(480f,360f,"start",true);button(357f,360f,"map");button(603f,360f,"sound");button(681f,360f,"music");button(759f,360f,"vibrate")}
    else->{world();if(mode=="play"){button(53f,51f,"pause");button(126f,51f,"redo");box(480f,50f,208f,48f,24f,INK,191);text("${(n+1).toString().padStart(2,'0')}   ${names[n]}",480f,50f,23f);box(851f,50f,136f,49f,24f,INK,193);jelly(813f,51f,.69f);text("${r.total-r.left} / ${r.total}",869f,51f,23f)
-    inventory();val p=r.shots.firstOrNull();if(p!=null&&!p.spent&&p.type!='P'){orb(169f,220f,39f+sin(clock*12)*3,p.type);text(if(p.type=='E')"脉冲" else "分裂",169f,276f,21f,WHITE,5f)}
+    inventory();val p=r.shots.firstOrNull();if(p!=null&&!p.spent&&p.type!='P'){orb(169f,220f,39f+sin(clock*12)*3,p.type);text(if(p.type=='E')"Pulse" else "Split",169f,276f,21f,WHITE,5f)}
    }else{box(480f,270f,2400f,1400f,0f,0x001730,151);val pause=mode=="pause";val won=r.result==1;val dt=clock-stamp
     box(480f,268f,430f,310f,47f,INK);box(480f,264f,424f,302f,44f,ICE);grad(480f,264f,416f,294f,42f,0x1389a0,0x083866)
-    text(if(pause)"休息一下" else if(won)if(n==11)"全区救援完成" else "救援成功" else "泡泡用完啦",480f,165f,34f,WHITE,5f)
+    text(if(pause)"Paused" else if(won)if(n==11)"All clear!" else "Rescued!" else "Out of bubbles",480f,165f,34f,WHITE,5f)
     if(won)awards(r.stars,dt)else jelly(480f,232f,1.31f)
-    text(if(pause)"三星 ≤ ${r.par} 发 · 单发连救奖励 1 发额度" else "救援 ${r.saved} 只    发射 ${r.used} 次${if(r.chain)"    连救 +1" else ""}",480f,296f,20f,ICE)
+    text(if(pause)"3 stars ≤ ${r.par} shots · Chain +1" else "Saved ${r.saved}    Shots ${r.used}${if(r.chain)"    Chain +1" else ""}",480f,296f,20f,ICE)
     if(pause){button(400f,235f,"music");button(560f,235f,"vibrate")};button(354f,358f,"map");button(480f,358f,if(pause)"play" else if(won)"next" else "redo",true);button(606f,358f,if(won)"redo" else "sound")
    }}
   };c.restore()}

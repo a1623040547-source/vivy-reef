@@ -46,7 +46,7 @@ fun Ocean.stage(reef:Reef){
                 if(b.kind=='J'&&(locked||b.shield>0)){
                     val tint=if(locked)SUN else ICE
                     box(x,y,b.w+5,b.h+5,17f,tint,200,4f)
-                    dot(x,y-42,15f,INK);text(if(locked)"锁" else "${b.shield}",x,y-42,17f,tint)
+                    dot(x,y-42,15f,INK);text(if(locked)"×" else "${b.shield}",x,y-42,17f,tint)
                 }
             }
         }

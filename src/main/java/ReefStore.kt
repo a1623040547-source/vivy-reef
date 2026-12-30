@@ -1,12 +1,8 @@
 package app.vivy.android.reef
 
-import android.content.Context
 import android.content.SharedPreferences
 import org.json.JSONObject
 
-internal fun reefSpace(context: Context) = app.vivy.android.SkillUserSpace(context, "reef").also {
-    check(it.migrateLegacy(setOf("mute", "music", "vibration"))) { "Cannot migrate game save" }
-}
 internal fun reefScores(prefs: SharedPreferences) = IntArray(missions.size) { prefs.getInt("stars$it", 0) }
 internal fun reefProgress(scores: IntArray): JSONObject {
     val next = scores.indexOfFirst { it == 0 }

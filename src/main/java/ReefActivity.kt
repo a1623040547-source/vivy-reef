@@ -1,10 +1,5 @@
-package app.vivy.android
+package app.vivy.android.reef
 
-import app.vivy.android.reef.Game
-import app.vivy.android.reef.Effects
-import app.vivy.android.reef.Tide
-import app.vivy.android.reef.reefScores
-import app.vivy.android.reef.reefSpace
 
 import android.os.Bundle
 
@@ -36,11 +31,9 @@ class ReefActivity:ComponentActivity(){
  private fun syncMusic(){tide.set(foreground&&game.music&&game.mode!="pause")}
 
  @OptIn(ExperimentalComposeUiApi::class)
- override fun onCreate(state:Bundle?){super.onCreate(state)
-  requestedOrientation=android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-  val space=reefSpace(this)
-  val prefs=space.data
-  val config=space.config
+ override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState)
+  val prefs=getSharedPreferences("progress", MODE_PRIVATE)
+  val config=getSharedPreferences("settings", MODE_PRIVATE)
   game=Game(reefScores(prefs),{level,stars,used->
    if(level<0)config.edit().putBoolean(when(level){-2->"music";-3->"vibration";else->"mute"},stars==1).apply()
    else prefs.edit().putInt("stars$level",stars).putInt("best$level",minOf(used,prefs.getInt("best$level",99))).apply()

@@ -1,21 +1,11 @@
-# Reef · Deep Sea Bubble Factory
+# Reef
 
-Reef is a landscape puzzle game for Vivy. Drag a bubble back to launch it and tap in flight to split it or trigger a pulse. Rescue jellyfish and earn stars across twelve levels.
+A landscape game for Vivy. Drag back and release to rescue the reef. Tap mid-flight to split or pulse. Earn stars across twelve stages.
 
-The [game source](application/skills/reef/) is on `dev`. Use the Git commit to identify a specific build of Reef 1.0.0.
+Install the [signed Android app](https://github.com/a1623040547-source/vivy-reef/releases/latest) or import this repository in Vivy. Open **Applications → Reef** in Vivy. Android 9 or later is required.
 
-## Run the example
+Reef updates independently of Vivy. Scores and settings live on this device in Reef's private storage. Updating preserves them. Uninstalling Reef removes them. The earlier compiled edition stores its saves in Vivy. Keep that edition if you need those saves. This release does not import them or expose progress in chat.
 
-In a [Vivy](https://github.com/a1623040547-source/Vivy) source project, send this request in chat. Review the changes before installing the updated host. Native Skills run with Vivy’s permissions.
+Build with JDK 21, Android SDK 36 and Gradle 8.13 using `gradle assembleRelease`. Release signing is external.
 
-> Add Reef (Deep Sea Bubble Factory) from https://github.com/a1623040547-source/vivy-reef
-
-The host must support composition version 1, `SkillUserSpace` and `SkillPages.launchActivity`. After the update, open **Applications → Deep Sea Bubble Factory**.
-
-The [manifest](application/skills/reef/skill.json) exposes two chat actions. `status` reads local progress and `play` requests a launch. The standalone app has a separate save.
-
-On first access, Reef copies legacy preferences and scores from `skill.reef` into separate stores and keeps the original records. Check both scores and settings after an upgrade. Keep personal saves out of Git.
-
-## License
-
-Original work is available under [MITNC-1.0](LICENSE). It excludes certain parties and is not OSI-approved. Third-party terms still apply.
+[MITNC-1.0](LICENSE)

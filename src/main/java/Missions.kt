@@ -25,60 +25,60 @@ class Layout {
 }
 
 val missions=listOf(
-    mission("珊瑚初遇","瞄准救援","PPPP",2,{
+    mission("Coral","Pull back to aim, then release","PPPP",2,{
         part('M',759,0,178,52);part('W',759,52,198,24);cage(759,76)
     }),
-    mission("摇摆木塔","拆除支撑","PPPE",2,{
+    mission("Timber","Break the supports","PPPE",2,{
         tower(733,145);wall(850,65)
     }),
-    mission("水晶走廊","穿透玻璃","PPES",2,{
+    mission("Crystal","Shoot through glass","PPES",2,{
         part('G',511,0,25,155);cage(628);tower(792,97,'G')
     }),
-    mission("双生电缆","击破一端同步解救","PPPEE",3,{
+    mission("Twins","Free one to rescue both","PPPEE",3,{
         platform(488,118);wall(689,208);cage(828)
     },{
         tower(487,73);cage(626);platform(837,166)
     }).copy(linked=true),
-    mission("沸腾管道","借上升流越墙","PPPES",3,{
+    mission("Pipes","Ride the current over the wall","PPPES",3,{
         current(441);wall(584,189);platform(790,128)
     },{
         current(527);cage(380);wall(665,167);tower(817,133,'G')
     }),
-    mission("装甲实验室","脉冲穿透装甲","PPEES",3,{
+    mission("Armor","Pulse through the armor","PPEES",3,{
         cage(637,armor=1);wall(732,98);cage(811)
     },{
         tower(472,111,'G');cage(779,armor=1)
     }),
-    mission("危险气罐","引爆接力","PPPEES",4,{
+    mission("Fuse","Start a chain reaction","PPPEES",4,{
         tank(456);tank(597);wall(661,133);cage(734);platform(865,127)
     },{
         cage(381);current(471);tank(565);tank(712);tower(834,107)
     }),
-    mission("黄金保险库","先击碎金锁","PPEESS",4,{
+    mission("Vault","Break the gold lock first","PPEESS",4,{
         key(490);platform(645,97);cage(822)
     },{
         tower(439,82,'G');key(622);wall(696,106);platform(839,151)
     }),
-    mission("三色增援","绿环增援分裂","PPPEES",4,{
+    mission("Backup","Green rings split your shot","PPPEES",4,{
         ring(392,125);platform(591,143);cage(721);platform(854,77)
     },{
         ring(418,209);tower(634,160,'G');cage(634);cage(850)
     }),
-    mission("深渊回廊","下沉流压低弹道","PPPEESS",4,{
+    mission("Depths","Watch the downward current","PPPEESS",4,{
         current(-485);tower(687,78,'G');cage(845)
     },{
         current(405);current(-646);platform(559,111);cage(794)
     },{
         current(-544);tank(666);cage(779);platform(391,67)
     }),
-    mission("折跃迷宫","紫门跨越壁垒","PPPEESS",4,{
+    mission("Portal","Use the purple gate","PPPEESS",4,{
         gate(405,115);gate(751,178);wall(578,298);cage(853)
     },{
         gate(473,204);gate(722,86);wall(595,285);cage(367);tower(839,108,'G')
     },{
         gate(384,100);gate(735,150);wall(620,331);platform(504,128);tank(794);cage(873)
     }),
-    mission("工厂之心","击破双层核心","PPPEESS",5,{
+    mission("Heart","Break both layers","PPPEESS",5,{
         current(404);tower(571,125);tank(704);cage(832,armor=1)
     },{
         ring(357,128);platform(518,160);tank(685);tower(819,87,'G');cage(819)
